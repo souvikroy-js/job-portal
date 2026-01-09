@@ -10,13 +10,18 @@ import { Button } from "../shadcnui/button";
 import { EyeIcon, EyeOffIcon, Loader2Icon, LockIcon } from "lucide-react";
 import { Checkbox } from "../shadcnui/checkbox";
 import { useState } from "react";
+import userSignIn from "@/hooks/userSignIn";
+import { toast } from "react-toastify";
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
 
+  // const { replace } = useRouter();
+
   const {
     handleSubmit,
     control,
+    reset,
     formState: { isSubmitting },
   } = useForm({
     resolver: zodResolver(loginFormSchema),
@@ -30,7 +35,17 @@ const LoginForm = () => {
   });
 
   const loginHandler = async (loginData: LoginFormType) => {
-    console.log(loginData);
+    const { isSuccess, message } = await userSignIn(loginData);
+
+    if (!isSuccess) {
+      toast.error(message);
+    }
+
+    if (isSuccess) {
+      toast.success(message);
+      // replace("/");
+      reset();
+    }
   };
 
   return (

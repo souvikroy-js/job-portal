@@ -9,13 +9,19 @@ import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
 import { EyeIcon, EyeOffIcon, Loader2Icon, LockIcon } from "lucide-react";
 import { Button } from "../shadcnui/button";
+import userSignUp from "@/hooks/userSignUp";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const RegisterForm = () => {
   const [showPassword, setShowPassword] = useState(false);
 
+  const { replace } = useRouter();
+
   const {
     handleSubmit,
     control,
+    reset,
     formState: { isSubmitting },
   } = useForm({
     resolver: zodResolver(registerFormSchema),
@@ -29,7 +35,17 @@ const RegisterForm = () => {
   });
 
   const loginButtonHandeler = async (registerData: RegisterFormType) => {
-    console.log(registerData);
+    const { isSuccess, message } = await userSignUp(registerData);
+
+    if (!isSuccess) {
+      toast.error(message);
+    }
+
+    if (isSuccess) {
+      toast.success(message);
+      replace("/user/login");
+      reset();
+    }
   };
 
   return (
