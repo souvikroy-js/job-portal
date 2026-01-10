@@ -12,11 +12,12 @@ import { Checkbox } from "../shadcnui/checkbox";
 import { useState } from "react";
 import userSignIn from "@/hooks/userSignIn";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
 
-  // const { replace } = useRouter();
+  const { replace } = useRouter();
 
   const {
     handleSubmit,
@@ -43,7 +44,7 @@ const LoginForm = () => {
 
     if (isSuccess) {
       toast.success(message);
-      // replace("/");
+      replace("/admin");
       reset();
     }
   };
