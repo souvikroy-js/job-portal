@@ -18,6 +18,16 @@ const Header = () => {
 
         <nav className="flex items-center gap-4">
           <Link href={"/"}>admin</Link>
+          <Link
+            href={"/admin/createJob"}
+            className="hover:underline">
+            Create Job
+          </Link>
+          <Link
+            href={"/admin/viewApplicants"}
+            className="hover:underline">
+            View Applicants
+          </Link>
           <LogoutButton />
 
           <ThemeToggleButton />
