@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ThemeToggleButton from "../../Buttons/ThemeToggleButton";
-import DynamicHeader from "../DynamicHeader";
+import DynamicHeader from "./DynamicHeader";
 
 const Header = () => {
   return (
