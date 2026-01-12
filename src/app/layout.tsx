@@ -1,7 +1,6 @@
 import ThemeProvider from "@/components/Providers/ThemeProvider";
 import { PageLayoutProps } from "@/lib/type";
 import "./globals.css";
-import Header from "@/components/Header/Header";
 
 const RootLayout = ({ children }: PageLayoutProps) => {
   return (
