@@ -17,7 +17,6 @@ const Header = () => {
         </Link>
 
         <nav className="flex items-center gap-4">
-          <Link href={"/"}>user</Link>
           <DynamicHeader />
 
           <ThemeToggleButton />

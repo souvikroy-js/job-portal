@@ -35,3 +35,20 @@ export const registerFormSchema = z
 export const adminProfileSchema = z.object({
   name: z.string().min(2, { error: "Name must be minimum 2 characters long" }),
 });
+
+// Create job form schema
+export const createJobFormSchema = z.object({
+  title: z
+    .string()
+    .min(5, { error: "Title must be minimum 5 characters long" }),
+
+  company: z
+    .string()
+    .min(3, { error: "Company name must be minimum 3 characters long" }),
+
+  location: z
+    .string()
+    .min(3, { error: "Location must be minimum 3 characters long" }),
+
+  salary: z.coerce.number<number>().gte(5000, { message: "Price is too low" }),
+});

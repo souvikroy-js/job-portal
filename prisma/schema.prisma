@@ -97,7 +97,7 @@ model Job {
   title        String
   company      String
   location     String
-  salary       String
+  salary       Int
   jobType      JobType       @default(FULL_TIME)
   isActive     Boolean       @default(true)
   createdAt    DateTime      @default(now())

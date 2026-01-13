@@ -17,7 +17,7 @@ const ApplicantHeader = () => {
         asChild
         variant={"outline"}
         className="hover:underline">
-        <Link href={"#"}>Total Application</Link>
+        <Link href={"/user/profile/application"}>Total Application</Link>
       </Button>
 
       <LogoutButton />

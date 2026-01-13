@@ -32,7 +32,7 @@ const DynamicHeader = async () => {
           className="hover:underline">
           <Link href={"/admin"}>Dashboard</Link>
         </Button>
-        <ApplicantHeader />
+        {/* <ApplicantHeader /> */}
       </>
     );
   }
