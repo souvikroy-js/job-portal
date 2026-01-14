@@ -16,7 +16,7 @@ const page = async ({ params }: JobIdPageProps) => {
 
   return (
     <>
-      <section>
+      <section className="py-2">
         {userJob.map((userJobData) => (
           <UserJobCardById
             key={userJobData.id}

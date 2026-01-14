@@ -39,17 +39,31 @@ const UserJobCardById = ({
             })}
           </div>
 
-          <div className="font-semibold">{title}</div>
-          <div className="flex gap-3">
-            <div className="">{company} </div>|
-            <div className="">{location}</div>
+          <div className="">
+            <span className="font-semibold">Title</span> : {title}
+          </div>
+
+          <div className="">
+            <span className="font-semibold">Company Name</span> : {company}{" "}
+          </div>
+
+          <div className="">
+            <span className="font-semibold">Location</span> : {location}
+          </div>
+
+          <div className="">
+            <span className="font-semibold">Salary</span> : {salary}
+          </div>
+
+          <div className="">
+            <span className="font-semibold">JobType</span> : {jobType}
           </div>
 
           <Button
-            asChild
+            disabled={!isActive}
             variant={"link"}
             className="cursor-pointer text-blue-500">
-            <Link href={"#"}>Apply</Link>
+            <Link href={"#"}>Apply Now</Link>
           </Button>
         </CardContent>
       </Card>
