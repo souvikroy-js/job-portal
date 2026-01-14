@@ -30,7 +30,9 @@ if (users?.role !== "USER") {
 const page = () => {
   return (
     <>
-      <UserProfile user={user} />
+      <section className="h-[87dvh]">
+        <UserProfile user={user} />
+      </section>
     </>
   );
 };

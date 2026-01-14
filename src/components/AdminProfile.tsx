@@ -13,8 +13,8 @@ const AdminProfile = ({ admin }: AdminProfileProps) => {
 
   return (
     <>
-      <div className="flex flex-col gap-4">
-        <div className="flex aspect-square h-50 w-50 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800/50">
+      <div className="flex flex-col gap-4 py-4">
+        <div className="flex aspect-square h-50 w-50 items-center justify-center rounded-full bg-neutral-100 ring-2 ring-cyan-500 dark:bg-neutral-800/50">
           <span className="text-5xl font-semibold">
             {charactersArray.join("")}
           </span>

@@ -20,7 +20,7 @@ const page = async () => {
   const { user } = session;
 
   return (
-    <section>
+    <section className="h-[87dvh]">
       <AdminProfile admin={user} />
     </section>
   );

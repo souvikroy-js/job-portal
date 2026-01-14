@@ -8,6 +8,8 @@ import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
 import { Button } from "../shadcnui/button";
 import { Loader2Icon, PencilIcon } from "lucide-react";
+import createJob from "@/server/createJob";
+import { toast } from "react-toastify";
 
 const CreateJobForm = () => {
   const {
@@ -27,9 +29,18 @@ const CreateJobForm = () => {
   });
 
   const createJobHandler = async (jobData: CreateJobFormType) => {
-    console.log(jobData);
-    reset();
+    const { isSuccess, message } = await createJob(jobData);
+
+    if (!isSuccess) {
+      toast.error(message);
+    }
+
+    if (isSuccess) {
+      toast.success(message);
+      reset();
+    }
   };
+
   return (
     <>
       <form

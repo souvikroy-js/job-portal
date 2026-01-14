@@ -6,8 +6,9 @@ const page = () => {
     <section className="grid h-[85dvh] place-items-center">
       <Card className="w-lg">
         <CardHeader className="text-center text-2xl font-semibold">
-          Create Job{" "}
+          Create Job
         </CardHeader>
+
         <CardContent>
           <CreateJobForm />
         </CardContent>
