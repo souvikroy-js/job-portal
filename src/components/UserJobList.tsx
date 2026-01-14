@@ -1,23 +1,49 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "./shadcnui/button";
+import { formatDistanceToNow } from "date-fns";
+import { Card, CardContent } from "./shadcnui/card";
 
-const UserJobList = () => {
+type UserJobListProps = {
+  job: {
+    title: string;
+    id: string;
+    company: string;
+    location: string;
+    salary: number;
+    createdAt: Date;
+  };
+};
+
+const UserJobList = ({
+  job: { id, title, company, location, createdAt },
+}: UserJobListProps) => {
+  console.log();
+
   return (
-    <>
-      <div className="flex flex-col">
-        <div className="flex justify-end text-neutral-400">Time</div>
-        <div className="">title</div>
-        <div className="flex gap-3">
-          <div className="">company </div>|<div className="">location</div>
+    <Card className="w-sm">
+      <CardContent>
+        <div className="flex justify-end text-sm text-neutral-400">
+          {formatDistanceToNow(new Date(createdAt), {
+            addSuffix: true,
+            includeSeconds: true,
+          })}
         </div>
+
+        <div className="font-semibold">{title}</div>
+        <div className="flex gap-3">
+          <div className="">{company} </div>|<div className="">{location}</div>
+        </div>
+
         <Button
+          asChild
           variant={"link"}
-          className="cursor-pointer">
-          Details
+          className="cursor-pointer text-blue-500">
+          <Link href={`/job/${id}`}>Details</Link>
         </Button>
-      </div>
-    </>
+      </CardContent>
+    </Card>
   );
 };
 

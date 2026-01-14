@@ -9,17 +9,20 @@ export const metadata: Metadata = {
 };
 
 const page = async () => {
-  const allJob = await prisma.job.findMany();
+  const allJob = await prisma.job.findMany({
+    orderBy: {
+      createdAt: "desc", // latest job first
+    },
+  });
 
   return (
-    <section className="py-2">
-      <Card className="w-sm">
-        <CardContent>
-          {allJob.map((jobData) => (
-            <UserJobList key={jobData.id} />
-          ))}
-        </CardContent>
-      </Card>
+    <section className="grid gap-4 py-2">
+      {allJob.map((jobData) => (
+        <UserJobList
+          key={jobData.id}
+          job={jobData}
+        />
+      ))}
     </section>
   );
 };
