@@ -10,34 +10,22 @@ const DynamicHeader = async () => {
     headers: await headers(),
   });
 
-  if (!session) {
-    return;
-  }
-
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
+  const { role } = await prisma.user.findFirstOrThrow({
     select: { role: true },
   });
 
-  if (!user) {
-    return;
-  }
-
-  if (session && user.role === "ADMIN") {
+  if (session && role === "ADMIN") {
     return (
-      <>
-        <Button
-          asChild
-          variant={"outline"}
-          className="hover:underline">
-          <Link href={"/admin"}>Dashboard</Link>
-        </Button>
-        {/* <ApplicantHeader /> */}
-      </>
+      <Button
+        asChild
+        variant={"outline"}
+        className="hover:underline">
+        <Link href={"/admin"}>Dashboard</Link>
+      </Button>
     );
   }
 
-  if (session && user.role === "USER") {
+  if (session && role === "USER") {
     return (
       <>
         <Button
@@ -46,6 +34,7 @@ const DynamicHeader = async () => {
           className="hover:underline">
           <Link href={"/user/profile"}>Dashboard</Link>
         </Button>
+
         <ApplicantHeader />
       </>
     );
@@ -57,14 +46,14 @@ const DynamicHeader = async () => {
         asChild
         variant={"outline"}
         className="hover:underline">
-        <Link href={"#"}>Login</Link>
+        <Link href={"/user/login"}>Login</Link>
       </Button>
 
       <Button
         asChild
         variant={"outline"}
         className="hover:underline">
-        <Link href={"#"}>Register</Link>
+        <Link href={"/user/register"}>Register</Link>
       </Button>
     </>
   );

@@ -17,16 +17,7 @@ type UserJobListProps = {
 };
 
 const UserJobCardById = ({
-  userJob: {
-    id,
-    title,
-    company,
-    location,
-    salary,
-    jobType,
-    isActive,
-    createdAt,
-  },
+  userJob: { title, company, location, salary, jobType, isActive, createdAt },
 }: UserJobListProps) => {
   return (
     <>
@@ -44,7 +35,7 @@ const UserJobCardById = ({
           </div>
 
           <div className="">
-            <span className="font-semibold">Company Name</span> : {company}{" "}
+            <span className="font-semibold">Company Name</span> : {company}
           </div>
 
           <div className="">

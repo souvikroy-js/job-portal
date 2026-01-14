@@ -18,22 +18,19 @@ if (!session) redirect("/user/login");
 
 const { user } = session;
 
-const users = await prisma.user.findUnique({
-  where: { id: session.user.id },
+const { role } = await prisma.user.findFirstOrThrow({
   select: { role: true },
 });
 
-if (users?.role !== "USER") {
+if (role !== "USER") {
   redirect("/admin");
 }
 
 const page = () => {
   return (
-    <>
-      <section className="h-[87dvh]">
-        <UserProfile user={user} />
-      </section>
-    </>
+    <section className="h-[87dvh]">
+      <UserProfile user={user} />
+    </section>
   );
 };
 

@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import z from "zod";
 import {
   adminProfileSchema,
+  applyJobFormSchema,
   createJobFormSchema,
   loginFormSchema,
   registerFormSchema,
@@ -23,3 +24,6 @@ export type AdminProfileType = z.infer<typeof adminProfileSchema>;
 
 // Create job form type
 export type CreateJobFormType = z.infer<typeof createJobFormSchema>;
+
+// Apply job type
+export type ApplyJobFormType = z.infer<typeof applyJobFormSchema>;
