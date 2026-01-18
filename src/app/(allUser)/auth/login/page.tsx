@@ -35,7 +35,7 @@ const page = () => {
           <div>
             Please
             <Link
-              href={"/user/register"}
+              href={"/auth/register"}
               className="mx-2 text-blue-600 underline hover:font-normal">
               Register
             </Link>

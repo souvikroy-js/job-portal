@@ -44,7 +44,7 @@ const LoginForm = () => {
 
     if (isSuccess) {
       toast.success(message);
-      replace("/admin");
+      replace("/user");
       reset();
     }
   };

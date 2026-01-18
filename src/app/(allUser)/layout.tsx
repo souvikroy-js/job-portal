@@ -1,4 +1,4 @@
-import Header from "@/components/Header/User/Header";
+import Header from "@/components/Header/AllUser/Header";
 import { PageLayoutProps } from "@/lib/type";
 
 const layout = ({ children }: PageLayoutProps) => {

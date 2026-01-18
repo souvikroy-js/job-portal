@@ -2,22 +2,43 @@ import Link from "next/link";
 import { Button } from "./shadcnui/button";
 import { Card, CardContent } from "./shadcnui/card";
 import { formatDistanceToNow } from "date-fns";
+import { Prisma } from "../../generated/prisma/client";
+
+// type UserJobListProps = {
+//   userJob: {
+//     title: string;
+//     id: string;
+//     company: string;
+//     location: string;
+//     salary: number;
+//     jobType: JobType;
+//     createdAt: Date;
+//     isActive: boolean;
+//   };
+// };
 
 type UserJobListProps = {
-  userJob: {
-    title: string;
-    id: string;
-    company: string;
-    location: string;
-    salary: number;
-    jobType: JobType;
-    createdAt: Date;
-    isActive: boolean;
-  };
+  userJob: Prisma.JobGetPayload<{
+    include: {
+      applications: {
+        select: { id: true };
+      };
+    };
+  }>;
 };
 
 const UserJobCardById = ({
-  userJob: { title, company, location, salary, jobType, isActive, createdAt },
+  userJob: {
+    id,
+    title,
+    company,
+    location,
+    salary,
+    jobType,
+    isActive,
+    createdAt,
+    applications,
+  },
 }: UserJobListProps) => {
   return (
     <>
@@ -54,7 +75,8 @@ const UserJobCardById = ({
             disabled={!isActive}
             variant={"link"}
             className="cursor-pointer text-blue-500">
-            <Link href={"#"}>Apply Now</Link>
+            {/* <Link href={`/user/applyjob/${id}`}>Apply Now</Link> */}
+            <Link href={"#"}></Link>
           </Button>
         </CardContent>
       </Card>

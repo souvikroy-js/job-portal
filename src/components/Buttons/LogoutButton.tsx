@@ -21,7 +21,7 @@ const LogoutButton = () => {
 
     if (isSuccess) {
       toast.success(message);
-      replace("/user/login");
+      replace("/auth/login");
     }
 
     setLoading(false);

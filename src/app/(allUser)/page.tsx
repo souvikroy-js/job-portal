@@ -13,6 +13,7 @@ const page = async () => {
     orderBy: {
       createdAt: "desc", // latest job first
     },
+    include: { applications: true },
   });
 
   return (

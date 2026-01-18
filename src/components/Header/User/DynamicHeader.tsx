@@ -1,9 +1,8 @@
+import { auth } from "@/lib/betterAuth/auth";
+import prisma from "@/lib/database/dbClient";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Button } from "../../shadcnui/button";
-import { auth } from "@/lib/betterAuth/auth";
-import { headers } from "next/headers";
-import ApplicantHeader from "./ApplicantHeader";
-import prisma from "@/lib/database/dbClient";
 
 const DynamicHeader = async () => {
   const session = await auth.api.getSession({
@@ -32,10 +31,8 @@ const DynamicHeader = async () => {
           asChild
           variant={"outline"}
           className="hover:underline">
-          <Link href={"/user/profile"}>Dashboard</Link>
+          <Link href={"/user"}>Dashboard</Link>
         </Button>
-
-        <ApplicantHeader />
       </>
     );
   }
@@ -46,14 +43,14 @@ const DynamicHeader = async () => {
         asChild
         variant={"outline"}
         className="hover:underline">
-        <Link href={"/user/login"}>Login</Link>
+        <Link href={"/auth/login"}>Login</Link>
       </Button>
 
       <Button
         asChild
         variant={"outline"}
         className="hover:underline">
-        <Link href={"/user/register"}>Register</Link>
+        <Link href={"/auth/register"}>Register</Link>
       </Button>
     </>
   );

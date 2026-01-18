@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ThemeToggleButton from "../../Buttons/ThemeToggleButton";
 import DynamicHeader from "./DynamicHeader";
+import LogoutButton from "@/components/Buttons/LogoutButton";
 
 const Header = () => {
   return (
@@ -17,7 +18,9 @@ const Header = () => {
         </Link>
 
         <nav className="flex items-center gap-4">
-          <DynamicHeader />
+          <Link href="/user/application">Total Application</Link>
+          {/* <DynamicHeader /> */}
+          <LogoutButton />
 
           <ThemeToggleButton />
         </nav>

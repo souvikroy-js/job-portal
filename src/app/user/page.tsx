@@ -1,6 +1,5 @@
 import UserProfile from "@/components/UserProfile";
 import { auth } from "@/lib/betterAuth/auth";
-import prisma from "@/lib/database/dbClient";
 import { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -14,17 +13,9 @@ const session = await auth.api.getSession({
   headers: await headers(),
 });
 
-if (!session) redirect("/user/login");
+if (!session) redirect("/auth/login");
 
 const { user } = session;
-
-const { role } = await prisma.user.findFirstOrThrow({
-  select: { role: true },
-});
-
-if (role !== "USER") {
-  redirect("/admin");
-}
 
 const page = () => {
   return (

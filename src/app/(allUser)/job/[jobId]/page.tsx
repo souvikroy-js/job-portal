@@ -9,8 +9,11 @@ const page = async ({ params }: JobIdPageProps) => {
   const { jobId } = await params;
 
   const userJob = await prisma.job.findMany({
-    where: {
-      id: jobId,
+    where: { id: jobId },
+    include: {
+      applications: {
+        select: { id: true }, // only fetch the application IDs
+      },
     },
   });
 
