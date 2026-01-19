@@ -1,15 +1,28 @@
 import Header from "@/components/Header/User/Header";
+import { auth } from "@/lib/betterAuth/auth";
 import prisma from "@/lib/database/dbClient";
 import { PageLayoutProps } from "@/lib/type";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const layout = async ({ children }: PageLayoutProps) => {
-  const { role } = await prisma.user.findFirstOrThrow({
-    select: { role: true },
-  });
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
 
-  if (role !== "USER") {
-    redirect("/admin");
+    if (!session) redirect("/auth/login");
+
+    const user = await prisma.user.findUniqueOrThrow({
+      where: { id: session.user.id },
+      select: { role: true },
+    });
+
+    if (user.role !== "USER") {
+      redirect("/admin");
+    }
+  } catch (error) {
+    console.log(error);
   }
 
   return (

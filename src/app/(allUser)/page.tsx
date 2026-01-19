@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/shadcnui/card";
 import UserJobList from "@/components/UserJobList";
 import prisma from "@/lib/database/dbClient";
 import { Metadata } from "next";

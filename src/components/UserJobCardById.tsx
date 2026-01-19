@@ -76,7 +76,7 @@ const UserJobCardById = ({
             variant={"link"}
             className="cursor-pointer text-blue-500">
             {/* <Link href={`/user/applyjob/${id}`}>Apply Now</Link> */}
-            <Link href={"#"}></Link>
+            <Link href={`/user/apply/${id}`}>Apply</Link>
           </Button>
         </CardContent>
       </Card>

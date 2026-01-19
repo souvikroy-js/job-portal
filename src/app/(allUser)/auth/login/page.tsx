@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Login page of job portal app",
 };
 
-const page = () => {
+const page = async () => {
   return (
     <section className="grid h-[90dvh] place-items-center">
       <Card className="w-sm drop-shadow-lg sm:w-lg dark:drop-shadow-lg dark:drop-shadow-gray-700">
@@ -23,13 +23,16 @@ const page = () => {
           <CardTitle className="text-center text-3xl font-semibold">
             Welcome back !
           </CardTitle>
+
           <CardDescription className="text-center text-lg leading-5">
             Enter your email below to login your account.
           </CardDescription>
         </CardHeader>
+
         <CardContent>
           <LoginForm />
         </CardContent>
+
         <CardFooter className="grid place-items-center text-xl font-light">
           You don&apos;t have an account?
           <div>

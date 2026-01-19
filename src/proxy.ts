@@ -11,7 +11,7 @@ export const proxy = async (request: NextRequest) => {
   // This is the recommended approach to optimistically redirect users
   // We recommend handling auth checks in each page/route
   if (!session) {
-    return NextResponse.redirect(new URL("/user/login", request.url));
+    return NextResponse.redirect(new URL("/auth/login", request.url));
   }
   return NextResponse.next();
 };
@@ -20,5 +20,5 @@ export const proxy = async (request: NextRequest) => {
 // export default function proxy(request: NextRequest) { ... }
 
 export const config = {
-  matcher: ["/admin/:path*", "/user/profile/:path*"],
+  matcher: ["/admin/:path*", "/user/:path*"],
 };

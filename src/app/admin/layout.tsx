@@ -6,19 +6,23 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const layout = async ({ children }: PageLayoutProps) => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
 
-  if (!session) redirect("/user/login");
+    if (!session) redirect("/auth/login");
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { role: true },
-  });
+    const user = await prisma.user.findUniqueOrThrow({
+      where: { id: session.user.id },
+      select: { role: true },
+    });
 
-  if (user?.role !== "ADMIN") {
-    redirect("/user/profile");
+    if (user.role !== "USER") {
+      redirect("/admin");
+    }
+  } catch (error) {
+    console.log(error);
   }
 
   return (

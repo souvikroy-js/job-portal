@@ -3,15 +3,15 @@ import { Card, CardContent } from "@/components/shadcnui/card";
 import prisma from "@/lib/database/dbClient";
 
 type ApplyJobIdProps = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ applyId: string }>;
 };
 
 const page = async ({ params }: ApplyJobIdProps) => {
-  const { id } = await params;
+  const { applyId } = await params;
 
   const applyJob = await prisma.application.findMany({
     where: {
-      id: id,
+      id: applyId,
     },
   });
 
