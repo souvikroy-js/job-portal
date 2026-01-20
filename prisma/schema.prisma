@@ -114,4 +114,6 @@ model Application {
   jobId     String
   userId    String
   appliedAt DateTime           @default(now())
+
+  @@unique([userId, jobId])
 }

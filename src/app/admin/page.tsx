@@ -1,4 +1,4 @@
-import AdminProfile from "@/components/AdminProfile";
+import AdminProfile from "@/components/Profile/AdminProfile";
 import { auth } from "@/lib/betterAuth/auth";
 import { Metadata } from "next";
 import { headers } from "next/headers";

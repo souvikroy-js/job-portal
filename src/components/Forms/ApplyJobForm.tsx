@@ -8,24 +8,41 @@ import { Controller, useForm } from "react-hook-form";
 import { Button } from "../shadcnui/button";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
+import applyJob from "@/server/applyJob";
+import { toast } from "react-toastify";
 
-const ApplyJobForm = () => {
+type ApplyJobProps = {
+  userId: string;
+  jobId: string;
+};
+
+const ApplyJobForm = ({ userId, jobId }: ApplyJobProps) => {
   const {
     control,
     handleSubmit,
-    formState: { isSubmitting, isDirty },
+    formState: { isSubmitting, isValid },
+    reset,
   } = useForm({
     resolver: zodResolver(applyJobFormSchema),
     defaultValues: {
-      name: "",
-      email: "",
+      // name: "",
+      // email: "",
       resumeUrl: "",
     },
     mode: "all",
   });
 
   const applyJobHandler = async (applyJobData: ApplyJobFormType) => {
-    console.log(applyJobData);
+    const { isSuccess, message } = await applyJob(applyJobData, userId, jobId);
+
+    if (!isSuccess) {
+      toast.error(message);
+    }
+
+    if (isSuccess) {
+      toast.success(message);
+      reset();
+    }
   };
   return (
     <form
@@ -33,7 +50,7 @@ const ApplyJobForm = () => {
       className="grid gap-6"
       noValidate>
       {/* Title field */}
-      <Controller
+      {/* <Controller
         name="name"
         control={control}
         render={({ field, fieldState }) => (
@@ -46,16 +63,16 @@ const ApplyJobForm = () => {
               id={field.name}
               aria-invalid={fieldState.invalid}
               type="text"
-              placeholder="Enter job title"
+              placeholder="Enter applied name"
               autoComplete="name"
             />
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
-      />
+      /> */}
 
       {/* Company field */}
-      <Controller
+      {/* <Controller
         name="email"
         control={control}
         render={({ field, fieldState }) => (
@@ -68,13 +85,13 @@ const ApplyJobForm = () => {
               id={field.name}
               aria-invalid={fieldState.invalid}
               type="email"
-              placeholder="Enter company name"
+              placeholder="Enter applied email"
               autoComplete="email"
             />
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
-      />
+      /> */}
 
       <Controller
         name="resumeUrl"
@@ -88,9 +105,9 @@ const ApplyJobForm = () => {
               {...field}
               id={field.name}
               aria-invalid={fieldState.invalid}
-              type="email"
-              placeholder="Enter company name"
-              autoComplete="email"
+              type="url"
+              placeholder="Enter resume url"
+              autoComplete="url"
             />
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
@@ -100,7 +117,7 @@ const ApplyJobForm = () => {
       <Button
         className="w-full cursor-pointer"
         type="submit"
-        disabled={isSubmitting || !isDirty}>
+        disabled={isSubmitting || !isValid}>
         {isSubmitting ?
           <>
             <Loader2Icon className="animate-spin" /> Uploading...

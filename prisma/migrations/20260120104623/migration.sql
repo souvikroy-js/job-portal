@@ -57,7 +57,7 @@ CREATE TABLE "Job" (
     "title" TEXT NOT NULL,
     "company" TEXT NOT NULL,
     "location" TEXT NOT NULL,
-    "salary" TEXT NOT NULL,
+    "salary" INTEGER NOT NULL,
     "jobType" TEXT NOT NULL DEFAULT 'FULL_TIME',
     "isActive" BOOLEAN NOT NULL DEFAULT true,
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -90,3 +90,6 @@ CREATE INDEX "account_userId_idx" ON "account"("userId");
 
 -- CreateIndex
 CREATE INDEX "verification_identifier_idx" ON "verification"("identifier");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Application_userId_jobId_key" ON "Application"("userId", "jobId");

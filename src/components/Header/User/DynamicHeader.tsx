@@ -9,7 +9,26 @@ const DynamicHeader = async () => {
     headers: await headers(),
   });
 
-  const { role } = await prisma.user.findFirstOrThrow({
+  if (!session) {
+    return (
+      <>
+        <Button
+          asChild
+          variant="outline">
+          <Link href="/auth/login">Login</Link>
+        </Button>
+
+        <Button
+          asChild
+          variant="outline">
+          <Link href="/auth/register">Register</Link>
+        </Button>
+      </>
+    );
+  }
+
+  const { role } = await prisma.user.findUniqueOrThrow({
+    where: { id: session.user.id },
     select: { role: true },
   });
 
@@ -37,23 +56,7 @@ const DynamicHeader = async () => {
     );
   }
 
-  return (
-    <>
-      <Button
-        asChild
-        variant={"outline"}
-        className="hover:underline">
-        <Link href={"/auth/login"}>Login</Link>
-      </Button>
-
-      <Button
-        asChild
-        variant={"outline"}
-        className="hover:underline">
-        <Link href={"/auth/register"}>Register</Link>
-      </Button>
-    </>
-  );
+  return <></>;
 };
 
 export default DynamicHeader;
