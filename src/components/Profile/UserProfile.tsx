@@ -2,9 +2,10 @@ import { MailIcon, User } from "lucide-react";
 
 type UserProfileProps = {
   user: { name: string; email: string };
+  totalApplicant: number;
 };
 
-const UserProfile = ({ user }: UserProfileProps) => {
+const UserProfile = ({ user, totalApplicant }: UserProfileProps) => {
   const userName = user.name;
   const nameArray = userName.split(" ");
   const charactersArray = nameArray.map((n) => {
@@ -30,7 +31,7 @@ const UserProfile = ({ user }: UserProfileProps) => {
         </div>
 
         <div className="underline">
-          Total Application : <span>8</span>
+          Total Application : <span>{totalApplicant}</span>
         </div>
       </div>
     </>

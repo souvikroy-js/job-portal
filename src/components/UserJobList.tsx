@@ -19,8 +19,6 @@ type UserJobListProps = {
 const UserJobList = ({
   job: { id, title, company, location, createdAt },
 }: UserJobListProps) => {
-  console.log();
-
   return (
     <Card className="w-sm">
       <CardContent>

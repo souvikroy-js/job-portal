@@ -19,13 +19,18 @@ const page = async () => {
         </CardHeader>
 
         <CardContent className="grid grid-cols-4 place-items-center gap-2">
-          {allApplication.map((applicationData, index: number) => (
-            <UserTotalApplication
-              key={applicationData.id}
-              application={applicationData}
-              index={index}
-            />
-          ))}
+          {allApplication.length === 0 ?
+            <div className="col-span-4 text-center text-gray-500">
+              No applicant here 😕
+            </div>
+          : allApplication.map((applicationData, index: number) => (
+              <UserTotalApplication
+                key={applicationData.id}
+                application={applicationData}
+                index={index}
+              />
+            ))
+          }
         </CardContent>
       </Card>
     </section>
