@@ -1,23 +1,26 @@
 "use client";
 
+import userSignIn from "@/hooks/userSignIn";
 import { LoginFormType } from "@/lib/type";
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { loginFormSchema } from "@/lib/zodSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { EyeIcon, EyeOffIcon, Loader2Icon, LockIcon } from "lucide-react";
+import { redirect } from "next/navigation";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import { Role } from "../../../generated/prisma/enums";
+import { Button } from "../shadcnui/button";
+import { Checkbox } from "../shadcnui/checkbox";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
-import { Button } from "../shadcnui/button";
-import { EyeIcon, EyeOffIcon, Loader2Icon, LockIcon } from "lucide-react";
-import { Checkbox } from "../shadcnui/checkbox";
-import { useState } from "react";
-import userSignIn from "@/hooks/userSignIn";
-import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
 
-const LoginForm = () => {
+type LoginFormProps = {
+  role: Role;
+};
+
+const LoginForm = ({ role }: LoginFormProps) => {
   const [showPassword, setShowPassword] = useState(false);
-
-  const { replace } = useRouter();
 
   const {
     handleSubmit,
@@ -44,9 +47,16 @@ const LoginForm = () => {
 
     if (isSuccess) {
       toast.success(message);
-      replace("/user");
 
       reset();
+    }
+
+    if (role === "ADMIN") {
+      redirect("/admin");
+    }
+
+    if (role === "USER") {
+      redirect("/user");
     }
   };
 

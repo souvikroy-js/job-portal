@@ -6,7 +6,6 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 const layout = async ({ children }: PageLayoutProps) => {
-  // try {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -21,9 +20,6 @@ const layout = async ({ children }: PageLayoutProps) => {
   if (role !== "ADMIN") {
     redirect("/user");
   }
-  // } catch (error) {
-  //   console.log(error);
-  // }
 
   return (
     <>
