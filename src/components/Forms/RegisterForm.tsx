@@ -43,7 +43,7 @@ const RegisterForm = () => {
 
     if (isSuccess) {
       toast.success(message);
-      replace("/user/login");
+      replace("/auth/login");
       reset();
     }
   };

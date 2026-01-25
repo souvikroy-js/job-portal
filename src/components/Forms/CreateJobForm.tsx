@@ -10,8 +10,11 @@ import { Button } from "../shadcnui/button";
 import { Loader2Icon, PencilIcon } from "lucide-react";
 import createJob from "@/server/createJob";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const CreateJobForm = () => {
+  const { push } = useRouter();
+
   const {
     handleSubmit,
     control,
@@ -37,6 +40,7 @@ const CreateJobForm = () => {
 
     if (isSuccess) {
       toast.success(message);
+      push("/");
       reset();
     }
   };

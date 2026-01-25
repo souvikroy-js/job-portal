@@ -10,6 +10,7 @@ import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
 import applyJob from "@/server/applyJob";
 import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 type ApplyJobProps = {
   userId: string;
@@ -17,6 +18,8 @@ type ApplyJobProps = {
 };
 
 const ApplyJobForm = ({ userId, jobId }: ApplyJobProps) => {
+  const { push } = useRouter();
+
   const {
     control,
     handleSubmit,
@@ -25,8 +28,6 @@ const ApplyJobForm = ({ userId, jobId }: ApplyJobProps) => {
   } = useForm({
     resolver: zodResolver(applyJobFormSchema),
     defaultValues: {
-      // name: "",
-      // email: "",
       resumeUrl: "",
     },
     mode: "all",
@@ -41,6 +42,7 @@ const ApplyJobForm = ({ userId, jobId }: ApplyJobProps) => {
 
     if (isSuccess) {
       toast.success(message);
+      push("/user/application");
       reset();
     }
   };
@@ -49,50 +51,6 @@ const ApplyJobForm = ({ userId, jobId }: ApplyJobProps) => {
       onSubmit={handleSubmit(applyJobHandler)}
       className="grid gap-6"
       noValidate>
-      {/* Title field */}
-      {/* <Controller
-        name="name"
-        control={control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>
-              Name <span className="font-bold text-red-500">*</span>
-            </FieldLabel>
-            <Input
-              {...field}
-              id={field.name}
-              aria-invalid={fieldState.invalid}
-              type="text"
-              placeholder="Enter applied name"
-              autoComplete="name"
-            />
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      /> */}
-
-      {/* Company field */}
-      {/* <Controller
-        name="email"
-        control={control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>
-              Email <span className="font-bold text-red-500">*</span>
-            </FieldLabel>
-            <Input
-              {...field}
-              id={field.name}
-              aria-invalid={fieldState.invalid}
-              type="email"
-              placeholder="Enter applied email"
-              autoComplete="email"
-            />
-            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      /> */}
-
       <Controller
         name="resumeUrl"
         control={control}

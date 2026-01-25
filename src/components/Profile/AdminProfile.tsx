@@ -2,9 +2,17 @@ import { MailIcon, User } from "lucide-react";
 
 type AdminProfileProps = {
   admin: { name: string; email: string };
+  totalJob: number;
+  totalApplicant: number;
+  pendingApplicant: number;
 };
 
-const AdminProfile = ({ admin }: AdminProfileProps) => {
+const AdminProfile = ({
+  admin,
+  totalJob,
+  totalApplicant,
+  pendingApplicant,
+}: AdminProfileProps) => {
   const userName = admin.name;
   const nameArray = userName.split(" ");
   const charactersArray = nameArray.map((n) => {
@@ -30,13 +38,13 @@ const AdminProfile = ({ admin }: AdminProfileProps) => {
         </div>
 
         <div className="underline">
-          Total Jobs : <span>12</span>
+          Total Jobs : <span>{totalJob}</span>
         </div>
         <div className="underline">
-          Total Applicants : <span>8</span>
+          Total Applicants : <span>{totalApplicant}</span>
         </div>
         <div className="underline">
-          Pending : <span>5</span>
+          Pending : <span>{pendingApplicant}</span>
         </div>
       </div>
     </>

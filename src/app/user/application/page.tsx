@@ -1,11 +1,26 @@
 import { Card, CardContent, CardHeader } from "@/components/shadcnui/card";
 import UserTotalApplication from "@/components/UserTotalApplication";
+import { auth } from "@/lib/betterAuth/auth";
 import prisma from "@/lib/database/dbClient";
+import { headers } from "next/headers";
 
 const page = async () => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    return;
+  }
+
+  const { user } = session;
+
   const allApplication = await prisma.application.findMany({
+    where: { userId: user.id },
     orderBy: { appliedAt: "desc" },
-    include: { job: { select: { title: true, company: true } } },
+    include: {
+      job: { select: { title: true, company: true } },
+    },
   });
 
   return (

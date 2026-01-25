@@ -1,5 +1,6 @@
 import AdminProfile from "@/components/Profile/AdminProfile";
 import { auth } from "@/lib/betterAuth/auth";
+import prisma from "@/lib/database/dbClient";
 import { Metadata } from "next";
 import { headers } from "next/headers";
 
@@ -19,9 +20,22 @@ const page = async () => {
 
   const { user } = session;
 
+  const totalJob = await prisma.job.count();
+
+  const totalApplicant = await prisma.application.count();
+
+  const pendingApplicant = await prisma.application.count({
+    where: { status: "PENDING" },
+  });
+
   return (
     <section className="h-[87dvh]">
-      <AdminProfile admin={user} />
+      <AdminProfile
+        admin={user}
+        totalJob={totalJob}
+        totalApplicant={totalApplicant}
+        pendingApplicant={pendingApplicant}
+      />
     </section>
   );
 };
