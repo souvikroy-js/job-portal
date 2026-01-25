@@ -5,7 +5,7 @@ import { LoginFormType } from "@/lib/type";
 import { loginFormSchema } from "@/lib/zodSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeOffIcon, Loader2Icon, LockIcon } from "lucide-react";
-import { redirect } from "next/navigation";
+import { redirect, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -21,6 +21,12 @@ type LoginFormProps = {
 
 const LoginForm = ({ role }: LoginFormProps) => {
   const [showPassword, setShowPassword] = useState(false);
+
+  const { push } = useRouter();
+
+  const searchParams = useSearchParams();
+
+  const callbackURL = searchParams.get("callbackURL") || "/user";
 
   const {
     handleSubmit,
@@ -47,8 +53,12 @@ const LoginForm = ({ role }: LoginFormProps) => {
 
     if (isSuccess) {
       toast.success(message);
-
       reset();
+    }
+
+    if (callbackURL) {
+      push(callbackURL);
+      return;
     }
 
     if (role === "ADMIN") {

@@ -9,8 +9,12 @@ export const proxy = async (request: NextRequest) => {
     headers: await headers(),
   });
 
+  if (!session) {
+    return;
+  }
+
   const user = await prisma.user.findUnique({
-    where: { id: session?.user.id },
+    where: { id: session.user.id },
     select: { role: true },
   });
 

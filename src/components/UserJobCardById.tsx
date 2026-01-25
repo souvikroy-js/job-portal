@@ -1,34 +1,37 @@
-import Link from "next/link";
+"use client";
+
+import { formatDistanceToNow } from "date-fns";
+import { useRouter } from "next/navigation";
+import { JobType } from "../../generated/prisma/client";
 import { Button } from "./shadcnui/button";
 import { Card, CardContent } from "./shadcnui/card";
-import { formatDistanceToNow } from "date-fns";
-import { Prisma } from "../../generated/prisma/client";
-
-// type UserJobListProps = {
-//   userJob: {
-//     title: string;
-//     id: string;
-//     company: string;
-//     location: string;
-//     salary: number;
-//     jobType: JobType;
-//     createdAt: Date;
-//     isActive: boolean;
-//   };
-// };
 
 type UserJobListProps = {
-  userJob: Prisma.JobGetPayload<{
-    include: {
-      applications: {
-        select: { id: true };
-      };
-    };
-  }>;
+  session: {
+    id: string;
+    userId: string;
+    expiresAt: Date;
+    token: string;
+    ipAddress?: string | null;
+    userAgent?: string | null;
+  } | null;
+
+  jobDetails: {
+    id: string;
+    createdAt: Date;
+    updatedAt: Date;
+    title: string;
+    company: string;
+    location: string;
+    salary: number;
+    jobType: JobType;
+    isActive: boolean;
+  };
 };
 
 const UserJobCardById = ({
-  userJob: {
+  session,
+  jobDetails: {
     id,
     title,
     company,
@@ -37,9 +40,20 @@ const UserJobCardById = ({
     jobType,
     isActive,
     createdAt,
-    applications,
   },
 }: UserJobListProps) => {
+  const { push } = useRouter();
+
+  const handleApply = () => {
+    if (session) {
+      push(`/user/apply/${id}`);
+    }
+
+    if (!session) {
+      push(`/auth/login?callbackURL=/user/apply/${id}`);
+    }
+  };
+
   return (
     <>
       <Card className="w-sm">
@@ -72,11 +86,11 @@ const UserJobCardById = ({
           </div>
 
           <Button
+            onClick={handleApply}
             disabled={!isActive}
             variant={"link"}
             className="cursor-pointer text-blue-500">
-            {/* <Link href={`/user/applyjob/${id}`}>Apply Now</Link> */}
-            <Link href={`/user/apply/${id}`}>Apply</Link>
+            Apply Now
           </Button>
         </CardContent>
       </Card>
