@@ -15,10 +15,10 @@ const UserTotalApplication = ({
 }: TotalApplicationProp) => {
   return (
     <>
-      <div className="">{index + 1}</div>
-      <div className="">{job.title} </div>
-      <div className="">{job.company} </div>
-      <div className="">{status} </div>
+      <h2 className="">{index + 1}</h2>
+      <h2 className="">{job.title} </h2>
+      <h2 className="">{job.company} </h2>
+      <h2 className="">{status} </h2>
     </>
   );
 };

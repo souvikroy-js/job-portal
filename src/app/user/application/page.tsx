@@ -27,10 +27,10 @@ const page = async () => {
     <section>
       <Card>
         <CardHeader className="grid grid-cols-4 place-items-center border-b font-semibold">
-          <div className="">SL No</div>
-          <div className="">Job Title</div>
-          <div className="">Company</div>
-          <div className="">Status</div>
+          <h1 className="">SL No</h1>
+          <h1 className="">Job Title</h1>
+          <h1 className="">Company</h1>
+          <h1 className="">Status</h1>
         </CardHeader>
 
         <CardContent className="grid grid-cols-4 place-items-center gap-2">
