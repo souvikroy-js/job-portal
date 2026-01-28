@@ -18,7 +18,9 @@ const page = async () => {
   if (!session) redirect("/auth/login");
   const { user } = session;
 
-  const totalapplicant = await prisma.application.count();
+  const totalapplicant = await prisma.application.count({
+    where: { userId: user.id },
+  });
 
   return (
     <section className="h-[87dvh] bg-gray-300/25 p-4 dark:bg-zinc-900/25">

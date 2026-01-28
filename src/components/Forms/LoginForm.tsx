@@ -5,21 +5,16 @@ import { LoginFormType } from "@/lib/type";
 import { loginFormSchema } from "@/lib/zodSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeOffIcon, Loader2Icon, LockIcon } from "lucide-react";
-import { redirect, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { Role } from "../../../generated/prisma/enums";
 import { Button } from "../shadcnui/button";
 import { Checkbox } from "../shadcnui/checkbox";
 import { Field, FieldError, FieldLabel } from "../shadcnui/field";
 import { Input } from "../shadcnui/input";
 
-type LoginFormProps = {
-  role: Role;
-};
-
-const LoginForm = ({ role }: LoginFormProps) => {
+const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const { push } = useRouter();
@@ -59,14 +54,6 @@ const LoginForm = ({ role }: LoginFormProps) => {
     if (callbackURL) {
       push(callbackURL);
       return;
-    }
-
-    if (role === "ADMIN") {
-      redirect("/admin");
-    }
-
-    if (role === "USER") {
-      redirect("/user");
     }
   };
 

@@ -25,7 +25,7 @@ const page = async () => {
 
         <CardContent className="grid grid-cols-9 place-items-center gap-2">
           {allApplication.length === 0 ?
-            <div className="col-span-4 text-center text-gray-500">
+            <div className="col-span-9 text-center text-gray-500">
               No applicant here 😕
             </div>
           : allApplication.map((applicantData, index: number) => (

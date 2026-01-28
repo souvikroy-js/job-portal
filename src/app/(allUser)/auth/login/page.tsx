@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/shadcnui/card";
-import prisma from "@/lib/database/dbClient";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -17,8 +16,6 @@ export const metadata: Metadata = {
 };
 
 const page = async () => {
-  const { role } = await prisma.user.findFirstOrThrow();
-
   return (
     <section className="grid h-[90dvh] place-items-center">
       <Card className="w-sm drop-shadow-lg sm:w-lg dark:drop-shadow-lg dark:drop-shadow-gray-700">
@@ -33,7 +30,8 @@ const page = async () => {
         </CardHeader>
 
         <CardContent>
-          <LoginForm role={role} />
+          {/* role={role} */}
+          <LoginForm />
         </CardContent>
 
         <CardFooter className="grid place-items-center text-xl font-light">
