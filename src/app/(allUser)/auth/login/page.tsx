@@ -30,7 +30,6 @@ const page = async () => {
         </CardHeader>
 
         <CardContent>
-          {/* role={role} */}
           <LoginForm />
         </CardContent>
 

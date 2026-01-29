@@ -24,8 +24,24 @@ const page = async () => {
 
   const totalApplicant = await prisma.application.count();
 
-  const pendingApplicant = await prisma.application.count({
-    where: { status: "PENDING" },
+  const appliedApplicant = await prisma.application.count({
+    where: { status: "APPLIED" },
+  });
+
+  const underReviewApplicant = await prisma.application.count({
+    where: { status: "UNDER_REVIEW" },
+  });
+
+  const shortlistedApplicant = await prisma.application.count({
+    where: { status: "SHORTLISTED" },
+  });
+
+  const hiredApplicant = await prisma.application.count({
+    where: { status: "HIRED" },
+  });
+
+  const rejectedApplicant = await prisma.application.count({
+    where: { status: "REJECTED" },
   });
 
   return (
@@ -34,7 +50,11 @@ const page = async () => {
         admin={user}
         totalJob={totalJob}
         totalApplicant={totalApplicant}
-        pendingApplicant={pendingApplicant}
+        appliedApplicant={appliedApplicant}
+        underReviewApplicant={underReviewApplicant}
+        shortlistedApplicant={shortlistedApplicant}
+        hiredApplicant={hiredApplicant}
+        rejectedApplicant={rejectedApplicant}
       />
     </section>
   );

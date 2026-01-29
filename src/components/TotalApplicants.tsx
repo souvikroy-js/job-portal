@@ -49,7 +49,6 @@ const TotalApplicants = ({
       <h2 className="col-span-2 grid"> {job.title}</h2>
       <h2 className="col-span-2 grid">{resume} </h2>
 
-      {/* Status Select */}
       <Select
         value={status}
         onValueChange={statusHandler}>
@@ -58,8 +57,10 @@ const TotalApplicants = ({
         </SelectTrigger>
 
         <SelectContent>
-          <SelectItem value="PENDING">Pending</SelectItem>
-          <SelectItem value="ACCEPTED">Accepted</SelectItem>
+          <SelectItem value="APPLIED">Applied</SelectItem>
+          <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
+          <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
+          <SelectItem value="HIRED">Hired</SelectItem>
           <SelectItem value="REJECTED">Rejected</SelectItem>
         </SelectContent>
       </Select>

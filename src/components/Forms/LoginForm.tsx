@@ -16,11 +16,8 @@ import { Input } from "../shadcnui/input";
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-
   const { push } = useRouter();
-
   const searchParams = useSearchParams();
-
   const callbackURL = searchParams.get("callbackURL") || "/user";
 
   const {
@@ -47,13 +44,10 @@ const LoginForm = () => {
     }
 
     if (isSuccess) {
+      push(callbackURL);
+      // window.location.assign(callbackURL);
       toast.success(message);
       reset();
-    }
-
-    if (callbackURL) {
-      push(callbackURL);
-      return;
     }
   };
 

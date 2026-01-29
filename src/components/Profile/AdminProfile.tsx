@@ -4,14 +4,22 @@ type AdminProfileProps = {
   admin: { name: string; email: string };
   totalJob: number;
   totalApplicant: number;
-  pendingApplicant: number;
+  appliedApplicant: number;
+  underReviewApplicant: number;
+  shortlistedApplicant: number;
+  hiredApplicant: number;
+  rejectedApplicant: number;
 };
 
 const AdminProfile = ({
   admin,
   totalJob,
   totalApplicant,
-  pendingApplicant,
+  appliedApplicant,
+  underReviewApplicant,
+  shortlistedApplicant,
+  hiredApplicant,
+  rejectedApplicant,
 }: AdminProfileProps) => {
   const userName = admin.name;
   const nameArray = userName.split(" ");
@@ -37,14 +45,33 @@ const AdminProfile = ({
           </div>
         </div>
 
-        <div className="underline">
+        <div className="">
           Total Jobs : <span>{totalJob}</span>
         </div>
-        <div className="underline">
+        <div className="">
           Total Applicants : <span>{totalApplicant}</span>
         </div>
-        <div className="underline">
-          Pending : <span>{pendingApplicant}</span>
+
+        <div className="flex gap-4 text-center">
+          <h1 className="flex flex-col text-gray-500">
+            APPLIED |<span>{appliedApplicant}</span>
+          </h1>
+
+          <h1 className="flex flex-col text-blue-500">
+            UNDER_REVIEW |<span>{underReviewApplicant}</span>
+          </h1>
+
+          <h1 className="flex flex-col text-yellow-500">
+            SHORTLISTED |<span>{shortlistedApplicant}</span>
+          </h1>
+
+          <h1 className="flex flex-col text-green-500">
+            HIRED |<span>{hiredApplicant}</span>
+          </h1>
+
+          <h1 className="flex flex-col text-red-500">
+            REJECTED <span>{rejectedApplicant}</span>
+          </h1>
         </div>
       </div>
     </>

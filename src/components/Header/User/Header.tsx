@@ -13,7 +13,7 @@ const Header = () => {
           <h1
             className="text-2xl font-semibold"
             aria-label="App Name">
-            NSF App
+            Job Portal App
           </h1>
         </Link>
 
@@ -23,6 +23,7 @@ const Header = () => {
             className="hover:underline">
             Total Application
           </Link>
+
           <DynamicHeader />
           <LogoutButton />
 

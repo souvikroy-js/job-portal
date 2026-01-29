@@ -16,13 +16,37 @@ const UserTotalApplication = ({
 }: TotalApplicationProp) => {
   const StatusStyles = (status: ApplicantionStatus) => {
     switch (status) {
-      case "PENDING":
+      case "APPLIED":
         return {
           text: "text-yellow-500",
-          icon: <ClockIcon className="h-5 w-5 text-yellow-500" />,
+          icon: (
+            <ClockIcon
+              style={{ animation: "spin 3s linear infinite" }}
+              className="h-5 w-5 animate-spin text-yellow-500"
+            />
+          ),
         };
 
-      case "ACCEPTED":
+      case "UNDER_REVIEW":
+        return {
+          text: "text-blue-500",
+          icon: (
+            <ClockIcon
+              style={{ animation: "spin 3s linear infinite" }}
+              className="h-5 w-5 animate-spin text-blue-500"
+            />
+          ),
+        };
+
+      case "SHORTLISTED":
+        return {
+          text: "text-yellow-500",
+          icon: (
+            <CheckCircleIcon className="animate-caret-blink h-5 w-5 text-yellow-500" />
+          ),
+        };
+
+      case "HIRED":
         return {
           text: "text-green-500",
           icon: <CheckCircleIcon className="h-5 w-5 text-green-500" />,
@@ -31,7 +55,9 @@ const UserTotalApplication = ({
       case "REJECTED":
         return {
           text: "text-red-500 ",
-          icon: <XCircleIcon className="h-5 w-5 text-red-500" />,
+          icon: (
+            <XCircleIcon className="animate-caret-blink h-5 w-5 text-red-500" />
+          ),
         };
 
       default:

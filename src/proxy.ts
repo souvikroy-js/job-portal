@@ -39,9 +39,6 @@ export const proxy = async (request: NextRequest) => {
   return NextResponse.next();
 };
 
-// Alternatively, you can use a default export:
-// export default function proxy(request: NextRequest) { ... }
-
 export const config = {
   matcher: ["/admin/:path*", "/user/:path*"],
 };
