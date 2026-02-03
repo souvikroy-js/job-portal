@@ -1,3 +1,4 @@
+import Footer from "@/components/Header/User/Footer";
 import Header from "@/components/Header/User/Header";
 import { auth } from "@/lib/betterAuth/auth";
 import prisma from "@/lib/database/dbClient";
@@ -24,6 +25,7 @@ const layout = async ({ children }: PageLayoutProps) => {
     <>
       <Header />
       <main className="mx-auto my-12 max-w-7xl px-6">{children}</main>
+      <Footer />
     </>
   );
 };

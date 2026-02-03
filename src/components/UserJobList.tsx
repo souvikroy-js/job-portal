@@ -20,7 +20,7 @@ const UserJobList = ({
   job: { id, title, company, location, createdAt },
 }: UserJobListProps) => {
   return (
-    <Card className="w-sm">
+    <Card className="w-auto sm:w-sm">
       <CardContent>
         <div className="flex justify-end text-sm text-neutral-400">
           {formatDistanceToNow(new Date(createdAt), {
@@ -29,10 +29,10 @@ const UserJobList = ({
           })}
         </div>
 
-        <div className="font-semibold">{title}</div>
-        <div className="flex gap-3">
-          <div className="">{company} </div>|<div className="">{location}</div>
-        </div>
+        <h1 className="font-semibold">{title}</h1>
+        <h1 className="flex gap-3">
+          <p>{company} </p>|<p>{location}</p>
+        </h1>
 
         <Button
           asChild

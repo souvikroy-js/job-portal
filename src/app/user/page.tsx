@@ -23,7 +23,7 @@ const page = async () => {
   });
 
   return (
-    <section className="h-[87dvh] bg-gray-300/25 p-4 dark:bg-zinc-900/25">
+    <section className="bg-gray-300/25 p-4 dark:bg-zinc-900/25">
       <UserProfile
         user={user}
         totalApplicant={totalapplicant}

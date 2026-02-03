@@ -18,14 +18,15 @@ const Header = () => {
         </Link>
 
         <nav className="flex items-center gap-4">
-          <Link
-            href="/user/application"
-            className="hover:underline">
-            Total Application
-          </Link>
-
-          <DynamicHeader />
-          <LogoutButton />
+          <div className="hidden items-center gap-4 sm:flex">
+            <Link
+              href="/user/application"
+              className="hover:underline">
+              Total Application
+            </Link>
+            <DynamicHeader />
+            <LogoutButton />
+          </div>
 
           <ThemeToggleButton />
         </nav>
