@@ -10,7 +10,7 @@ const page = async () => {
   });
 
   if (!session) {
-    return;
+    return <>Not authenticated</>;
   }
 
   const { user } = session;

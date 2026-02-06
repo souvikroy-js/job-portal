@@ -1,7 +1,6 @@
 import Footer from "@/components/Header/User/Footer";
 import Header from "@/components/Header/User/Header";
 import { auth } from "@/lib/betterAuth/auth";
-import prisma from "@/lib/database/dbClient";
 import { PageLayoutProps } from "@/lib/type";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -11,14 +10,12 @@ const layout = async ({ children }: PageLayoutProps) => {
     headers: await headers(),
   });
 
-  if (!session) redirect("/auth/login");
+  if (!session) {
+    return redirect("/auth/login");
+  }
 
-  const { role } = await prisma.user.findUniqueOrThrow({
-    where: { id: session.user.id },
-    select: { role: true },
-  });
-  if (role !== "USER") {
-    redirect("/admin");
+  if (session.user.role !== "USER") {
+    return redirect("/admin");
   }
 
   return (

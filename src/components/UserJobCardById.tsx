@@ -18,13 +18,12 @@ type UserJobListProps = {
 
   jobDetails: {
     id: string;
-    createdAt: Date;
-    updatedAt: Date;
     title: string;
     company: string;
     location: string;
     salary: number;
     jobType: JobType;
+    createdAt: Date;
     isActive: boolean;
   };
 };
@@ -38,8 +37,8 @@ const UserJobCardById = ({
     location,
     salary,
     jobType,
-    isActive,
     createdAt,
+    isActive,
   },
 }: UserJobListProps) => {
   const { push } = useRouter();

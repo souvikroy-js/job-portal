@@ -32,7 +32,7 @@ const page = async ({ params }: ApplyJobIdProps) => {
   });
 
   if (!job) {
-    return;
+    return <>No job here for apply</>;
   }
 
   return (

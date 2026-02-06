@@ -15,6 +15,9 @@ const page = async ({ params }: JobIdPageProps) => {
   });
 
   const session = sessions?.session ?? null;
+  // if (!session) {
+  //   return;
+  // }
 
   const userJob = await prisma.job.findMany({
     where: { id: jobId },

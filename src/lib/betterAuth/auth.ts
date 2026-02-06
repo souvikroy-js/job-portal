@@ -4,6 +4,8 @@ import prisma from "../database/dbClient";
 import { serverEnv } from "../env/serverEnv";
 import { nextCookies } from "better-auth/next-js";
 import { hashPasswordFunction, verifyPasswordFunction } from "./argon2";
+import { ac, admin, user } from "./permissions";
+import { admin as adminPlugin } from "better-auth/plugins";
 
 export const auth = betterAuth({
   secret: serverEnv.BETTER_AUTH_SECRET,
@@ -11,7 +13,16 @@ export const auth = betterAuth({
     provider: "sqlite", // or "mysql", "postgresql", ...etc
   }),
 
-  plugins: [nextCookies()],
+  plugins: [
+    nextCookies(),
+    adminPlugin({
+      ac,
+      roles: {
+        admin,
+        user,
+      },
+    }),
+  ],
 
   emailAndPassword: {
     enabled: true,
