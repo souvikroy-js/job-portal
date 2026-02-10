@@ -2,6 +2,7 @@ import Link from "next/link";
 import ThemeToggleButton from "../../Buttons/ThemeToggleButton";
 import DynamicHeader from "./DynamicHeader";
 import LogoutButton from "@/components/Buttons/LogoutButton";
+import { Button } from "@/components/shadcnui/button";
 
 const Header = () => {
   return (
@@ -19,11 +20,16 @@ const Header = () => {
 
         <nav className="flex items-center gap-4">
           <div className="hidden items-center gap-4 sm:flex">
-            <Link
-              href="/user/application"
-              className="hover:underline">
-              Total Application
-            </Link>
+            <Button
+              asChild
+              variant={"outline"}>
+              <Link
+                href="/user/application"
+                className="hover:underline">
+                Total Application
+              </Link>
+            </Button>
+
             <DynamicHeader />
             <LogoutButton />
           </div>

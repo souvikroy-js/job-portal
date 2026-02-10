@@ -1,5 +1,4 @@
 import { auth } from "@/lib/betterAuth/auth";
-import prisma from "@/lib/database/dbClient";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { Button } from "../../shadcnui/button";
@@ -27,10 +26,9 @@ const DynamicHeader = async () => {
     );
   }
 
-  const { role } = await prisma.user.findUniqueOrThrow({
-    where: { id: session.user.id },
-    select: { role: true },
-  });
+  const {
+    user: { role },
+  } = session;
 
   if (session && role === "ADMIN") {
     return (
@@ -45,14 +43,12 @@ const DynamicHeader = async () => {
 
   if (session && role === "USER") {
     return (
-      <>
-        <Button
-          asChild
-          variant={"outline"}
-          className="hover:underline">
-          <Link href={"/user"}>Dashboard</Link>
-        </Button>
-      </>
+      <Button
+        asChild
+        variant={"outline"}
+        className="hover:underline">
+        <Link href={"/user"}>Dashboard</Link>
+      </Button>
     );
   }
 
