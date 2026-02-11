@@ -1,4 +1,5 @@
 import { MailIcon, User } from "lucide-react";
+import { Card, CardContent } from "../shadcnui/card";
 
 type AdminProfileProps = {
   admin: { name: string; email: string };
@@ -45,34 +46,67 @@ const AdminProfile = ({
           </div>
         </div>
 
-        <div className="">
-          Total Jobs : <span>{totalJob}</span>
+        {/* mobile */}
+        <div className="overflow-x-auto">
+          <Card className="min-w-150 sm:hidden sm:min-w-full">
+            <CardContent className="grid grid-cols-6 place-items-center gap-8 text-center text-sm">
+              <div className="grid border-r p-2">
+                <h1 className="whitespace-nowrap">
+                  Total Jobs : <span>{totalJob}</span>
+                </h1>
+                <h1 className="whitespace-nowrap">
+                  Total Applicants : <span> {totalApplicant}</span>
+                </h1>
+              </div>
+
+              <h1 className="flex flex-col text-gray-500">
+                APPLIED <span>{appliedApplicant}</span>
+              </h1>
+              <h1 className="flex flex-col text-blue-500">
+                UNDER_REVIEW <span>{underReviewApplicant}</span>
+              </h1>
+              <h1 className="flex flex-col text-yellow-500">
+                SHORTLISTED <span>{shortlistedApplicant}</span>
+              </h1>
+              <h1 className="flex flex-col text-green-500">
+                HIRED <span>{hiredApplicant}</span>
+              </h1>
+              <h1 className="flex flex-col text-red-500">
+                REJECTED <span>{rejectedApplicant}</span>
+              </h1>
+            </CardContent>
+          </Card>
         </div>
-        <div className="">
-          Total Applicants : <span>{totalApplicant}</span>
-        </div>
 
-        <div className="flex gap-4 text-center">
-          <h1 className="flex flex-col text-gray-500">
-            APPLIED |<span>{appliedApplicant}</span>
-          </h1>
+        {/* desktop */}
+        <Card className="hidden sm:flex">
+          <CardContent className="grid grid-cols-6 place-items-center text-center">
+            <div className="grid border-r p-2">
+              <h1 className="">
+                Total Jobs : <span>{totalJob}</span>
+              </h1>
+              <h1 className="">
+                Total Applicants : <span> {totalApplicant}</span>
+              </h1>
+            </div>
 
-          <h1 className="flex flex-col text-blue-500">
-            UNDER_REVIEW |<span>{underReviewApplicant}</span>
-          </h1>
-
-          <h1 className="flex flex-col text-yellow-500">
-            SHORTLISTED |<span>{shortlistedApplicant}</span>
-          </h1>
-
-          <h1 className="flex flex-col text-green-500">
-            HIRED |<span>{hiredApplicant}</span>
-          </h1>
-
-          <h1 className="flex flex-col text-red-500">
-            REJECTED <span>{rejectedApplicant}</span>
-          </h1>
-        </div>
+            <h1 className="flex flex-col text-gray-500">
+              APPLIED <span>{appliedApplicant}</span>
+            </h1>
+            <h1 className="flex flex-col text-blue-500">
+              UNDER_REVIEW <span>{underReviewApplicant}</span>
+            </h1>
+            <h1 className="flex flex-col text-yellow-500">
+              SHORTLISTED <span>{shortlistedApplicant}</span>
+            </h1>
+            <h1 className="flex flex-col text-green-500">
+              HIRED <span>{hiredApplicant}</span>
+            </h1>
+            <h1 className="flex flex-col text-red-500">
+              REJECTED <span>{rejectedApplicant}</span>
+            </h1>
+          </CardContent>
+        </Card>
       </div>
     </>
   );

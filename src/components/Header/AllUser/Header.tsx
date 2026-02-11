@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ThemeToggleButton from "../../Buttons/ThemeToggleButton";
-import DynamicHeader from "../User/DynamicHeader";
+import DynamicHeader from "./DynamicHeader";
 
 const Header = () => {
   return (
@@ -10,7 +10,7 @@ const Header = () => {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <Link href={"/"}>
           <h1
-            className="text-2xl font-semibold"
+            className="text-xl font-semibold sm:text-2xl"
             aria-label="App Name">
             Job Portal App
           </h1>

@@ -1,3 +1,4 @@
+import Footer from "@/components/Header/Admin/Footer";
 import Header from "@/components/Header/Admin/Header";
 import { auth } from "@/lib/betterAuth/auth";
 import { PageLayoutProps } from "@/lib/type";
@@ -21,6 +22,7 @@ const layout = async ({ children }: PageLayoutProps) => {
     <>
       <Header />
       <main className="mx-auto my-12 max-w-7xl px-6">{children}</main>
+      <Footer />
     </>
   );
 };

@@ -1,7 +1,7 @@
 import LogoutButton from "@/components/Buttons/LogoutButton";
 import Link from "next/link";
 
-import DynamicHeader from "./DynamicHeader";
+import DynamicHeader from "../AllUser/DynamicHeader";
 import { Button } from "@/components/shadcnui/button";
 
 const Footer = () => {

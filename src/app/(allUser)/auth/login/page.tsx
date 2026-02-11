@@ -18,13 +18,13 @@ export const metadata: Metadata = {
 const page = async () => {
   return (
     <section className="grid place-items-center">
-      <Card className="w-sm drop-shadow-lg sm:w-lg dark:drop-shadow-lg dark:drop-shadow-gray-700">
+      <Card className="container drop-shadow-lg sm:w-lg dark:drop-shadow-lg dark:drop-shadow-gray-700">
         <CardHeader className="gap-3">
-          <CardTitle className="text-center text-3xl font-semibold">
+          <CardTitle className="text-center text-2xl font-semibold sm:text-3xl">
             Welcome back !
           </CardTitle>
 
-          <CardDescription className="text-center text-lg leading-5">
+          <CardDescription className="text-center leading-5 sm:text-lg">
             Enter your email below to login your account.
           </CardDescription>
         </CardHeader>
@@ -33,7 +33,7 @@ const page = async () => {
           <LoginForm />
         </CardContent>
 
-        <CardFooter className="grid place-items-center text-xl font-light">
+        <CardFooter className="grid place-items-center font-light sm:text-xl">
           You don&apos;t have an account?
           <div>
             Please

@@ -46,114 +46,112 @@ const CreateJobForm = () => {
   };
 
   return (
-    <>
-      <form
-        onSubmit={handleSubmit(createJobHandler)}
-        className="grid gap-6"
-        noValidate>
-        {/* Title field */}
-        <Controller
-          name="title"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>
-                Title <span className="font-bold text-red-500">*</span>
-              </FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                type="text"
-                placeholder="Enter job title"
-                autoComplete="title"
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+    <form
+      onSubmit={handleSubmit(createJobHandler)}
+      className="grid gap-6"
+      noValidate>
+      {/* Title field */}
+      <Controller
+        name="title"
+        control={control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>
+              Title <span className="font-bold text-red-500">*</span>
+            </FieldLabel>
+            <Input
+              {...field}
+              id={field.name}
+              aria-invalid={fieldState.invalid}
+              type="text"
+              placeholder="Enter job title"
+              autoComplete="title"
+            />
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
 
-        {/* Company field */}
-        <Controller
-          name="company"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>
-                Company <span className="font-bold text-red-500">*</span>
-              </FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                type="text"
-                placeholder="Enter company name"
-                autoComplete="company"
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+      {/* Company field */}
+      <Controller
+        name="company"
+        control={control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>
+              Company <span className="font-bold text-red-500">*</span>
+            </FieldLabel>
+            <Input
+              {...field}
+              id={field.name}
+              aria-invalid={fieldState.invalid}
+              type="text"
+              placeholder="Enter company name"
+              autoComplete="company"
+            />
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
 
-        {/* Location field */}
-        <Controller
-          name="location"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>
-                Location <span className="font-bold text-red-500">*</span>
-              </FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                type="text"
-                placeholder="Enter job location"
-                autoComplete="location"
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+      {/* Location field */}
+      <Controller
+        name="location"
+        control={control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>
+              Location <span className="font-bold text-red-500">*</span>
+            </FieldLabel>
+            <Input
+              {...field}
+              id={field.name}
+              aria-invalid={fieldState.invalid}
+              type="text"
+              placeholder="Enter job location"
+              autoComplete="location"
+            />
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
 
-        {/* Salary field */}
-        <Controller
-          name="salary"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>
-                Salary <span className="font-bold text-red-500">*</span>
-              </FieldLabel>
-              <Input
-                {...field}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-                type="number"
-                placeholder="Enter salary"
-                autoComplete="number"
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+      {/* Salary field */}
+      <Controller
+        name="salary"
+        control={control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={field.name}>
+              Salary <span className="font-bold text-red-500">*</span>
+            </FieldLabel>
+            <Input
+              {...field}
+              id={field.name}
+              aria-invalid={fieldState.invalid}
+              type="number"
+              placeholder="Enter salary"
+              autoComplete="number"
+            />
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
 
-        <Button
-          className="w-full cursor-pointer"
-          type="submit"
-          disabled={isSubmitting || !isValid}>
-          {isSubmitting ?
-            <>
-              <Loader2Icon className="animate-spin" /> Creating...
-            </>
-          : <>
-              <PencilIcon /> Create
-            </>
-          }
-        </Button>
-      </form>
-    </>
+      <Button
+        className="w-full cursor-pointer"
+        type="submit"
+        disabled={isSubmitting || !isValid}>
+        {isSubmitting ?
+          <>
+            <Loader2Icon className="animate-spin" /> Creating...
+          </>
+        : <>
+            <PencilIcon /> Create
+          </>
+        }
+      </Button>
+    </form>
   );
 };
 

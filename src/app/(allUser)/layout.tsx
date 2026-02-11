@@ -1,5 +1,5 @@
 import Header from "@/components/Header/AllUser/Header";
-import DynamicHeader from "@/components/Header/User/DynamicHeader";
+import DynamicHeader from "@/components/Header/AllUser/DynamicHeader";
 import { PageLayoutProps } from "@/lib/type";
 
 const layout = ({ children }: PageLayoutProps) => {
