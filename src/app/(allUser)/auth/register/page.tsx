@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 const page = () => {
   return (
-    <section className="grid place-items-center">
-      <Card className="container drop-shadow-lg sm:w-lg dark:drop-shadow-lg dark:drop-shadow-gray-700">
+    <section className="grid h-[82dvh] place-items-center">
+      <Card className="w-full max-w-md drop-shadow-lg dark:drop-shadow-lg dark:drop-shadow-gray-700">
         <CardHeader className="gap-3">
           <CardTitle className="text-center text-2xl font-semibold sm:text-3xl">
             Create Account
