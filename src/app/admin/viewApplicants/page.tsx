@@ -1,4 +1,11 @@
 import { Card, CardContent, CardHeader } from "@/components/shadcnui/card";
+import {
+  Table,
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/shadcnui/table";
 import TotalApplicants from "@/components/TotalApplicants";
 import prisma from "@/lib/database/dbClient";
 
@@ -12,47 +19,42 @@ const page = async () => {
   });
 
   return (
-    <section className="w-full overflow-x-hidden">
-      <div className="overflow-x-auto">
-        <Card className="min-w-225 sm:min-w-full">
-          <CardHeader>
-            {/* MOBILE HEADER */}
-            <div className="grid grid-cols-9 place-items-center gap-4 border-b px-4 py-2 font-semibold sm:hidden">
-              <h1>SL No</h1>
-              <h1>Date</h1>
-              <h1 className="col-span-2">Applicant</h1>
-              <h1 className="col-span-2">Job</h1>
-              <h1 className="col-span-2">Resume</h1>
-              <h1>Status</h1>
-            </div>
+    <section className="w-full overflow-x-auto">
+      <Card className="border-border bg-card">
+        <CardHeader>
+          <h2 className="text-lg font-semibold">All Applicants</h2>
+        </CardHeader>
 
-            {/* DESKTOP HEADER */}
-            <div className="hidden grid-cols-9 place-items-center border-b font-semibold sm:grid">
-              <h1>SL No</h1>
-              <h1>Applied Date</h1>
-              <h1 className="col-span-2">Applicant Name</h1>
-              <h1 className="col-span-2">Job Title</h1>
-              <h1 className="col-span-2">Resume URL</h1>
-              <h1>Status</h1>
+        <CardContent>
+          {allApplication.length === 0 ?
+            <div className="text-muted-foreground py-6 text-center">
+              No applicants here 😕
             </div>
-          </CardHeader>
+          : <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-12.5">#</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Applicant</TableHead>
+                  <TableHead>Job</TableHead>
+                  <TableHead>Resume</TableHead>
+                  <TableHead>Status</TableHead>
+                </TableRow>
+              </TableHeader>
 
-          <CardContent className="p-0 sm:p-6">
-            {allApplication.length === 0 ?
-              <div className="py-6 text-center text-gray-500">
-                No applicant here 😕
-              </div>
-            : allApplication.map((applicantData, index: number) => (
-                <TotalApplicants
-                  key={applicantData.id}
-                  application={applicantData}
-                  index={index}
-                />
-              ))
-            }
-          </CardContent>
-        </Card>
-      </div>
+              <TableBody>
+                {allApplication.map((applicantData, index) => (
+                  <TotalApplicants
+                    key={applicantData.id}
+                    application={applicantData}
+                    index={index}
+                  />
+                ))}
+              </TableBody>
+            </Table>
+          }
+        </CardContent>
+      </Card>
     </section>
   );
 };

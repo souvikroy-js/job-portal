@@ -1,15 +1,16 @@
 "use client";
 
-import { ApplicantionStatus, Prisma } from "../../generated/prisma/client";
 import { format } from "date-fns";
+import { TableRow, TableCell } from "@/components/shadcnui/table";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./shadcnui/select";
+} from "@/components/shadcnui/select";
 import applicationStatusUpdate from "@/server/applicationStatusUpdate";
+import { ApplicantionStatus, Prisma } from "../../generated/prisma/client";
 import { toast } from "react-toastify";
 
 type TotalApplicantProp = {
@@ -23,7 +24,7 @@ type TotalApplicantProp = {
 };
 
 const TotalApplicants = ({
-  application: { resume, status, job, user, appliedAt, id },
+  application: { id, appliedAt, resume, status, job, user },
   index,
 }: TotalApplicantProp) => {
   const statusHandler = async (statusData: ApplicantionStatus) => {
@@ -34,89 +35,41 @@ const TotalApplicants = ({
 
     if (!isSuccess) {
       toast.error(message);
-    }
-
-    if (isSuccess) {
+    } else {
       toast.success(message);
     }
   };
 
   return (
-    <>
-      {/* <h2> {index + 1}</h2>
-      <h2> {format(new Date(appliedAt), "dd-MM-yyyy")}</h2>
-      <h2 className="col-span-2 grid">{user.name}</h2>
-      <h2 className="col-span-2 grid"> {job.title}</h2>
-      <h2 className="col-span-2 grid">{resume} </h2>
-      <Select
-        value={status}
-        onValueChange={statusHandler}>
-        <SelectTrigger className="w-35">
-          <SelectValue />
-        </SelectTrigger>
+    <TableRow>
+      <TableCell className="font-medium">{index + 1}</TableCell>
 
-        <SelectContent>
-          <SelectItem value="APPLIED">Applied</SelectItem>
-          <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
-          <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
-          <SelectItem value="HIRED">Hired</SelectItem>
-          <SelectItem value="REJECTED">Rejected</SelectItem>
-        </SelectContent>
-      </Select> */}
+      <TableCell>{format(new Date(appliedAt), "dd-MM-yyyy")}</TableCell>
 
-      <div className="w-full border-b sm:border-0">
-        {/* MOBILE ROW */}
-        <div className="grid grid-cols-9 place-items-center gap-4 px-4 py-3 sm:hidden">
-          <span>{index + 1}</span>
-          <span>{format(new Date(appliedAt), "dd-MM-yyyy")}</span>
+      <TableCell>{user.name}</TableCell>
 
-          <span className="col-span-2 whitespace-nowrap">{user.name}</span>
+      <TableCell>{job.title}</TableCell>
 
-          <span className="col-span-2 whitespace-nowrap">{job.title}</span>
+      <TableCell className="max-w-xs truncate">{resume}</TableCell>
 
-          <span className="col-span-2 max-w-30 truncate">{resume}</span>
+      <TableCell>
+        <Select
+          value={status}
+          onValueChange={statusHandler}>
+          <SelectTrigger className="w-32">
+            <SelectValue />
+          </SelectTrigger>
 
-          <Select
-            value={status}
-            onValueChange={statusHandler}>
-            <SelectTrigger className="w-28">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="APPLIED">Applied</SelectItem>
-              <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
-              <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
-              <SelectItem value="HIRED">Hired</SelectItem>
-              <SelectItem value="REJECTED">Rejected</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        {/* DESKTOP ROW */}
-        <div className="hidden grid-cols-9 place-items-center gap-2 py-3 sm:grid">
-          <span>{index + 1}</span>
-          <span>{format(new Date(appliedAt), "dd-MM-yyyy")}</span>
-          <span className="col-span-2">{user.name}</span>
-          <span className="col-span-2">{job.title}</span>
-          <span className="col-span-2 truncate">{resume}</span>
-
-          <Select
-            value={status}
-            onValueChange={statusHandler}>
-            <SelectTrigger className="w-32">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="APPLIED">Applied</SelectItem>
-              <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
-              <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
-              <SelectItem value="HIRED">Hired</SelectItem>
-              <SelectItem value="REJECTED">Rejected</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-    </>
+          <SelectContent>
+            <SelectItem value="APPLIED">Applied</SelectItem>
+            <SelectItem value="UNDER_REVIEW">Under Review</SelectItem>
+            <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
+            <SelectItem value="HIRED">Hired</SelectItem>
+            <SelectItem value="REJECTED">Rejected</SelectItem>
+          </SelectContent>
+        </Select>
+      </TableCell>
+    </TableRow>
   );
 };
 
