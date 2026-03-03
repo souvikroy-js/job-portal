@@ -71,13 +71,6 @@ const UserTotalApplication = ({
   const { text, icon } = StatusStyles(status);
   return (
     <>
-      {/* <h2 className="">{index + 1}</h2>
-      <h2 className="">{job.title} </h2>
-      <h2 className="">{job.company} </h2>
-      <h2 className={`flex items-center gap-2 ${text}`}>
-        {status} {icon}
-      </h2> */}
-
       <div className="w-full border-b sm:border-0">
         {/* MOBILE ROW */}
         <div className="grid grid-cols-4 place-items-center gap-6 px-4 py-3 sm:hidden">

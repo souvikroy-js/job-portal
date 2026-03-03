@@ -1,6 +1,8 @@
 import UserJobList from "@/components/UserJobList";
+import { auth } from "@/lib/betterAuth/auth";
 import prisma from "@/lib/database/dbClient";
 import { Metadata } from "next";
+import { headers } from "next/headers";
 
 export const metadata: Metadata = {
   title: "Job list page | Job portal app",
@@ -8,6 +10,12 @@ export const metadata: Metadata = {
 };
 
 const page = async () => {
+  const sessions = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  const session = sessions?.session ?? null;
+
   const allJob = await prisma.job.findMany({
     orderBy: {
       createdAt: "desc", // latest job first
@@ -22,6 +30,7 @@ const page = async () => {
           <UserJobList
             key={jobData.id}
             job={jobData}
+            session={session}
           />
         ))
       }
